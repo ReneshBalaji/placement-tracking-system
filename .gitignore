@@ -1,0 +1,8 @@
+﻿# Local runtime files
+__pycache__/
+database/placement.sqlite
+
+# IDE/system
+.vscode/
+.DS_Store
+Thumbs.db

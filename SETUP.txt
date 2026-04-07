@@ -1,0 +1,33 @@
+Placement Tracking — quick setup
+=================================
+
+FASTEST (no MySQL password needed)
+-----------------------------------
+- Double-click START.bat  OR  in this folder run:  python serve.py
+- Open http://127.0.0.1:8080/
+- Data is stored in database/placement.sqlite (same rows as the MySQL script).
+
+MySQL (for your assignment / phpMyAdmin)
+----------------------------------------
+1) Create the database and data
+   - Start MySQL (e.g. XAMPP / WAMP / standalone MySQL).
+   - Import database/schema.sql using MySQL Workbench, phpMyAdmin, or:
+     mysql -u root -p < database/schema.sql
+
+2) Configure the web app
+   - Edit web/config.php: set user, password, and host if yours differ from
+     root / empty password / 127.0.0.1.
+
+3) Run the site
+   - PHP must be installed (XAMPP includes php.exe).
+   - From a terminal, in the "web" folder:
+     php -S localhost:8080
+   - Open http://localhost:8080 in your browser.
+
+   Or copy the "web" folder into your Apache htdocs (e.g. XAMPP) and browse
+   http://localhost/web/ (path depends on where you copied it).
+
+The page only reads data (SELECT); it does not log anyone in.
+
+Schema note: the database has company, student, job, and application only (no admin table).
+Regenerate MySQL script after seed changes:  python tools/write_full_schema.py
